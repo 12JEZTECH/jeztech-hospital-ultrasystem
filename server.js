@@ -1,10 +1,12 @@
 import express from 'express';
 import helmet from 'helmet';
 import pg from 'pg';
+import { installAuth } from './auth.js';
 const app=express();
 app.use(helmet());
 app.use(express.json({limit:'64kb'}));
 const pool=process.env.DATABASE_URL?new pg.Pool({connectionString:process.env.DATABASE_URL}):null;
 app.get('/health',async(req,res)=>{try{if(pool)await pool.query('SELECT 1');res.json({status:'ok',database:pool?'connected':'not configured',mode:'preview'});}catch{res.status(503).json({status:'unavailable'});}});
+installAuth(app,pool);
 app.use(express.static('public'));
 app.listen(process.env.PORT||3000);
