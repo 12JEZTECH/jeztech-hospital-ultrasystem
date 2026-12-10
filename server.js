@@ -1,6 +1,7 @@
 import express from 'express';
 import helmet from 'helmet';
 import pg from 'pg';
+import { installAppointments } from './appointments.js';
 import { installPatients } from './patients.js';
 import { installAuth } from './auth.js';
 const app=express();
@@ -11,5 +12,6 @@ app.get('/health',async(req,res)=>{try{if(pool)await pool.query('SELECT 1');res.
 app.get('/ready',async(req,res)=>{res.set('Cache-Control','no-store');if(!pool)return res.status(503).json({ready:false,database:'not configured'});try{const q=await pool.query("SELECT to_regclass('hms.auth_staff') IS NOT NULL AND to_regclass('hms.patients') IS NOT NULL AS schema_ready");const schemaReady=q.rows[0].schema_ready;res.status(schemaReady?200:503).json({ready:false,database:'connected',schemaReady,mode:'preview',clinicalReady:false});}catch{res.status(503).json({ready:false,database:'unavailable'});}});
 installAuth(app,pool);
 installPatients(app,pool);
+installAppointments(app,pool);
 app.use(express.static('public'));
 app.listen(process.env.PORT||3000);
