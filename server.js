@@ -4,6 +4,7 @@ import pg from 'pg';
 import { installAppointments } from './appointments.js';
 import { installPatients } from './patients.js';
 import { installAuth } from './auth.js';
+import { installPharmacyPurchases } from './pharmacy-purchases.js';
 const app=express();
 function dbFailure(err){const code=String(err?.code||'UNKNOWN');const safe=/^[A-Z0-9_]{1,32}$/.test(code)?code:'UNKNOWN';console.error('Database connection/query failure code:',safe);return safe;}
 app.use(helmet());
@@ -14,5 +15,6 @@ app.get('/ready',async(req,res)=>{res.set('Cache-Control','no-store');if(!pool)r
 installAuth(app,pool);
 installPatients(app,pool);
 installAppointments(app,pool);
+installPharmacyPurchases(app,pool);
 app.use(express.static('public'));
 app.listen(process.env.PORT||3000);
