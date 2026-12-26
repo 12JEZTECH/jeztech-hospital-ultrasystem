@@ -1,6 +1,6 @@
 'use strict';
 const $=id=>document.getElementById(id);
-const departments=['Reception','Triage','Doctor','Nursing','Pharmacy','Laboratory','Radiology','Cashier','Finance','Procurement','HR','Director','Administration','ICU','Theatre','Maternity','Biomedical','Audit'];
+const departments=['Reception','Triage','Doctor','Nursing','Pharmacy','Laboratory','Radiology','Cashier','Finance','Procurement','HR','Director','Administration','ICU','Theatre','Maternity','Biomedical','Audit','Clinical Services','Registry','Security','Morgue'];
 for(const d of departments){const o=document.createElement('option');o.value=d;o.textContent=d;$('department').append(o);}
 const requested=new URLSearchParams(location.search).get('department');if(departments.includes(requested))$('department').value=requested;
 $('toggle').onclick=()=>{const show=$('password').type==='password';$('password').type=show?'text':'password';$('toggle').textContent=show?'Hide':'Show';};
