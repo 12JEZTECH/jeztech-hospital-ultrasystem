@@ -1,7 +1,7 @@
 import { randomBytes, scrypt, timingSafeEqual, createHash } from 'node:crypto';
 import { promisify } from 'node:util';
 const derive=promisify(scrypt);
-export const departments=['Reception','Triage','Doctor','Nursing','Pharmacy','Laboratory','Radiology','Cashier','Finance','Procurement','HR','Director','Administration','ICU','Theatre','Maternity','Biomedical','Audit'];
+export const departments=['Reception','Triage','Doctor','Nursing','Pharmacy','Laboratory','Radiology','Cashier','Finance','Procurement','HR','Director','Administration','ICU','Theatre','Maternity','Biomedical','Audit','Clinical Services','Registry','Security','Morgue'];
 export function installAuth(app,pool){
  const attempts=new Map();
  const digest=t=>createHash('sha256').update(t).digest('hex');
